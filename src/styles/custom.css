@@ -1,0 +1,58 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+.auction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .auction-grid {
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .auction-grid {
+
+    grid-template-columns: repeat(auto-fill, minmax(260px, 300px));
+  }
+}
+
+
+.auction-card {
+  will-change: transform, box-shadow;
+}
+
+.auction-card:hover .countdown-digits {
+  animation: pulseDigits 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseDigits {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(45, 212, 191, 0);
+  }
+  50% {
+    transform: scale(1.04);
+    text-shadow: 0 0 18px rgba(45, 212, 191, 0.9);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(45, 212, 191, 0);
+  }
+}
+
+.countdown-timer {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.auction-card:hover .countdown-timer {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.8);
+}
+
+
